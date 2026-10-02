@@ -124,10 +124,10 @@ def procesar_compra(cliente: Cliente, vehiculo: Vehiculo):
 if __name__ == "__main__":
     # Vehículos (de semanas 1 y 2)
     motor_auto = Motor(180, "Gasolina")
-    auto = Auto("Mazda", "CX-5", 2023, 28000, 4, motor_auto)
+    auto = Auto("PBX-1001", "Mazda", "CX-5", 2023, 28000, 4, motor_auto)
 
     motor_moto = Motor(40, "Gasolina")
-    moto = Moto("Yamaha", "MT-07", 2023, 8500, 689, motor_moto)
+    moto = Moto("PBX-1002", "Yamaha", "MT-07", 2023, 8500, 689, motor_moto)
 
     # Clientes de distinto tipo (Semana 3)
     mayorista = ClienteMayorista("Distribuidora Andina S.A.", "C-001", "RUC-0999999999")

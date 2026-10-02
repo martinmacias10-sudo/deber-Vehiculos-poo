@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+concesionaria_datos.json
+concesionaria_demo.json
+repo_demo.json

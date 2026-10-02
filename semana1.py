@@ -4,19 +4,26 @@ Sistema de gestión de vehículos
 
 Clase base: Vehiculo
 - Atributos privados con getters y setters (encapsulación)
+- La placa identifica a cada vehículo de forma única (se usa más adelante,
+  en las semanas 5 y 6, como clave de la colección de vehículos y en la
+  persistencia de datos).
 """
 
 
 class Vehiculo:
     """Clase base que representa un vehículo genérico."""
 
-    def __init__(self, marca, modelo, anio, precio):
+    def __init__(self, placa, marca, modelo, anio, precio):
+        self.__placa = placa
         self.__marca = marca
         self.__modelo = modelo
         self.__anio = anio
         self.__precio = precio
 
     # ---------- Getters ----------
+    def get_placa(self):
+        return self.__placa
+
     def get_marca(self):
         return self.__marca
 
@@ -52,12 +59,24 @@ class Vehiculo:
 
     # ---------- Comportamiento ----------
     def mostrar_info(self):
-        return (f"Vehiculo -> Marca: {self.__marca}, Modelo: {self.__modelo}, "
-                f"Año: {self.__anio}, Precio: ${self.__precio:,.2f}")
+        return (f"Vehiculo -> Placa: {self.__placa}, Marca: {self.__marca}, "
+                f"Modelo: {self.__modelo}, Año: {self.__anio}, Precio: ${self.__precio:,.2f}")
+
+    # ---------- Serialización (persistencia, Semana 5 y 6) ----------
+    def to_dict(self):
+        """Campos comunes a todo vehículo. Las subclases (Auto, Moto) la
+        reutilizan con super().to_dict() y le agregan sus propios campos."""
+        return {
+            "placa": self.__placa,
+            "marca": self.__marca,
+            "modelo": self.__modelo,
+            "anio": self.__anio,
+            "precio": self.__precio,
+        }
 
 
 if __name__ == "__main__":
-    v = Vehiculo("Toyota", "Corolla", 2022, 21000)
+    v = Vehiculo("PBA-1234", "Toyota", "Corolla", 2022, 21000)
     print(v.mostrar_info())
 
     v.set_precio(19500)
